@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="main-bg">
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <h2 id="portalTitle" class="hidden">HR Portal</h2>
+        <button onclick="toggleSidebar()" class="toggle-btn">☰</button>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-item">🏢 Employees</button>
+        <button class="menu-item">📝 Leaves</button>
+        <button class="menu-item">👤 Profile</button>
+      </nav>
+    </div>
+
+    <!-- Main page content -->
+    <div id="content" class="content">
+      <header class="header">
+        <h1>Employee Dashboard</h1>
+        <p>Manage leaves and track employee statistics</p>
+      </header>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div>
+            <p class="stat-title">Total Employees</p>
+            <p class="stat-value">156</p>
+          </div>
+          <div class="icon-box blue">👥</div>
+        </div>
+
+        <div class="stat-card">
+          <div>
+            <p class="stat-title">Frontend Developers</p>
+            <p class="stat-value">42</p>
+          </div>
+          <div class="icon-box green">💻</div>
+        </div>
+
+        <div class="stat-card">
+          <div>
+            <p class="stat-title">Backend Developers</p>
+            <p class="stat-value">38</p>
+          </div>
+          <div class="icon-box orange">🗄️</div>
+        </div>
+
+        <div class="stat-card">
+          <div>
+            <p class="stat-title">Interview Shortlisted</p>
+            <p class="stat-value">24</p>
+          </div>
+          <div class="icon-box teal">✔️</div>
+        </div>
+      </div>
+
+      <!-- Leave Tabs -->
+      <div class="tabs-container">
+        <div class="tabs">
+          <button class="tab active">Sick Leave</button>
+          <button class="tab">Optional Leave</button>
+          <button class="tab">Casual Leave</button>
+          <button class="tab">Earned Leave</button>
+          <button class="tab">LOP Leave</button>
+        </div>
+
+        <!-- Leave Table -->
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Employee ID</th>
+                <th>Employee Name</th>
+                <th>Leave Count</th>
+                <th>Date</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>EMP001</td>
+                <td>John Doe</td>
+                <td><span class="badge red">1 day</span></td>
+                <td>12 Nov 2025</td>
+                <td>Fever</td>
+              </tr>
+
+              <tr>
+                <td>EMP002</td>
+                <td>Ram Kumar</td>
+                <td><span class="badge red">2 days</span></td>
+                <td>14 Nov 2025</td>
+                <td>Body Pain</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+<script>
+function toggleSidebar() {
+  const sidebar = document.getElementById("sidebar");
+  const content = document.getElementById("content");
+  const title = document.getElementById("portalTitle");
+
+  sidebar.classList.toggle("open");
+  content.classList.toggle("shift");
+  title.classList.toggle("hidden");
+}
+</script>
+
+</body>
+</html>
